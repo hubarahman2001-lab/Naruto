@@ -95,7 +95,7 @@ NS.speedLines=speedLines;
 // an anime "impact frame": one inverted frame, then a white-out with black lines from the point of impact
 NS.impact=function(x,y,big){if(NS.calm){NS.flash=Math.max(NS.flash,.35);return;}
   NS.add(big?.16:.1,(c,dt,t,W,H)=>{const f=big?.05:.035;if(t<f){c.globalCompositeOperation='difference';c.globalAlpha=1;c.fillStyle='#fff';c.fillRect(0,0,W,H);}
-    else{c.globalCompositeOperation='source-over';c.globalAlpha=Math.max(0,1-(t-f)/(big?.11:.065))*.95;c.fillStyle='#fff';c.fillRect(0,0,W,H);c.globalAlpha=c.globalAlpha;speedLines(c,x,y,W,H,'rgba(0,0,0,.9)'.replace(/.*/,'rgba(0,0,0,1)'),30);}
+    else{c.globalCompositeOperation='source-over';c.globalAlpha=Math.max(0,1-(t-f)/(big?.11:.065))*.95;c.fillStyle='#fff';c.fillRect(0,0,W,H);speedLines(c,x,y,W,H,'rgba(0,0,0,.9)'.replace(/.*/,'rgba(0,0,0,1)'),30);}
     c.globalAlpha=1;});};
 NS.add=(life,draw)=>FX.push({life,t:0,draw});
 NS.stepFX=function(c,dt,W,H){for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.t+=dt;if(f.t>f.life){if(f.end)f.end();FX.splice(i,1);continue;}f.draw(c,dt,f.t,W,H);}
