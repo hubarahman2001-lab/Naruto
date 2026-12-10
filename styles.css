@@ -46,3 +46,6 @@ h1{font-family:Mincho,serif;font-weight:800;font-size:27px;letter-spacing:.04em;
 /* tool-book floors (Charles design principles): 44px touch targets, 12px text, 16px inputs */
 p.fine{font-size:12px}
 #copy{font-size:12px}
+
+/* no visible scroll bars (scrolling still works) */
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
