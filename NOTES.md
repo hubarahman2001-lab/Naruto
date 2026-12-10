@@ -1,0 +1,4 @@
+# Notes
+- Built: Shinobi Seals. Plain scripts (fx.js for the effects, app.js for hands, sound and the casting logic). Hand tracking is MediaPipe Hands, loaded when you press "Use my camera".
+- Test: open index.html, choose "Use mouse or finger", tap a talisman at the bottom to see a jutsu, or pick one and press and hold on the screen.
+- Hand signs were tested with pretend hands only. Not tested with a real camera yet.
