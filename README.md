@@ -7,9 +7,9 @@ Make ninja hand signs at your webcam. You see yourself on screen, and the jutsu 
 Fan-made and not connected to the original creators. All the glowing effects are drawn in code. No characters, no copied art.
 
 ## Hand signs
-- Rasengan: open one hand, palm to the camera. A sphere of chakra spins up in your palm. Close your fist to strike.
-- Chidori: raise two fingers on one hand. Lightning gathers. Close your fist to release it.
-- Rasenshuriken: open both palms. Four wind blades grow around the sphere. Close both fists to throw it.
+- Rasengan: hold both open palms facing each other, close together. The sphere spins up between your hands. A single open palm also works. Close your fists to strike.
+- Rasenshuriken: keep holding the Rasengan for a few seconds and wind blades grow around it. Close both fists to throw it.
+- Chidori: open one hand and grip its wrist with your other fist, or raise two fingers. Close your fist to release the lightning.
 - Shadow Clones: two fingers up on both hands, fingertips touching. Four clones of you appear in smoke.
 - Fireball: bring both fists together, then open your hands to breathe it out.
 
