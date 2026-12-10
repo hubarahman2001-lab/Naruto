@@ -35,11 +35,20 @@ Written in my own words from the sources at the bottom. Where the sources disagr
 ## Hand signs in general
 - The twelve basic signs come from the Chinese zodiac and from hand gestures in Buddhist art. A webcam can't reliably tell all twelve apart, so the game uses simple shapes: open palm, two fingers, fist.
 
+## How it looks (visual research)
+- Chidori: the early anime shows a white ball of electricity with small lights around the palm; the manga and later anime show a formless sheet of electricity over the hand. White at first, bluish later. Built: white core, small orbiting lights, forked blue-white bolts, a glow that darkens the room.
+- Rasenshuriken: a bluish-white light bright enough to light up its surroundings, a sphere with a wide white disc ringed round it, blades turning very fast, and a vortex of tiny blades when it bursts. Built: scene lighting, a white disc, wind arcs, speed lines when thrown, and a spiral vortex burst.
+- Rasengan: blue-white, several layers wheeling in different directions. Built: layered streaks, ripples, a glint, wind pulled in, and a room that dims so the glow stands out.
+- Anime impact frames: one to three very short high-contrast frames (white-out or colour inversion) with lines streaming out of the point of impact. Built: one inverted frame, then a white-out with black speed lines, on every strike. Skipped if your device asks for reduced motion.
+- Smoke: drawn as flat cartoon puffs with an outline, not realistic smoke. Fire: layered flat flame shapes, red to yellow, that wobble.
+- I could not look at pictures of the series itself, so these come from written descriptions and animation guides. You asked for it to look even better than the show, so the lighting, rings and impact frames go further than the originals.
+
 ## What I could not confirm
 - Where exactly the sphere sits when Naruto uses two hands. The wikis say both hands were used but not the exact positions, so I put it between the hands.
 - The demo site you sent puts Rasenshuriken on a flat right palm, Chidori on a flat left palm, crossed fingers for clones and a Ram seal for a log swap. It does not describe how the effects look.
 
 ## Sources
+- Looks: https://naruto.fandom.com/wiki/Chidori and https://naruto.fandohub.com/en/techs/stihiya-vetra-rasensyuriken and https://naruto-boutique.com/en/blogs/naruto-blog/rasenshuriken-narutos-ultimate-jutsu and https://www.arhfoundation.org/impact-frames-meaning
 - Rasengan: https://naruto.fandom.com/wiki/Rasengan and https://naruto.fandom.com/wiki/Shape_Transformation
 - Wind Release: Rasenshuriken: https://naruto.fandom.com/wiki/Wind_Release:_Rasenshuriken
 - Rasengan with two hands: https://narutotheones.fandom.com/wiki/Rasengan and https://konohalibrary.fandom.com/wiki/Rasengan and https://naruto.fandom.com/wiki/Spiralling_Serial_Spheres

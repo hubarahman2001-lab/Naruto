@@ -111,11 +111,11 @@ function releasing(type,hands){ // did the hands just make the closing (or openi
 const CL={on:false,t:0,items:[]};
 function cloneJutsu(){audio();NS.onBoom('poof');caption('clone','Which one is the real you?');setBtn('clone');setTimeout(()=>setBtn(act?act.type:null),900);
   const s=Math.min(W,H*1.2);CL.items=[[.18,.6,.44],[.82,.6,.44],[.06,.78,.3],[.94,.78,.3]].map(([fx,fy,sc],i)=>({x:W*fx,y:H*fy,sc,ph:i*1.3,flip:i%2}));
-  CL.on=true;CL.t=0;CL.items.forEach(it=>NS.poof(it.x,it.y,H*.2*it.sc*2));}
+  CL.on=true;CL.t=0;CL.items.forEach(it=>NS.poof(it.x,it.y,H*.2*it.sc));}
 function drawFigure(x,y,h){ // a plain silhouette, used when there is no camera
   c.save();c.translate(x,y);c.fillStyle='#10131c';c.strokeStyle='rgba(111,216,255,.7)';c.lineWidth=2;c.beginPath();c.arc(0,-h*.42,h*.1,0,TAU);c.fill();c.stroke();c.beginPath();c.moveTo(-h*.2,h*.5);c.lineTo(-h*.17,-h*.26);c.quadraticCurveTo(0,-h*.34,h*.17,-h*.26);c.lineTo(h*.2,h*.5);c.closePath();c.fill();c.stroke();c.restore();}
 function drawClones(dt){
-  if(!CL.on)return;CL.t+=dt;if(CL.t>6){CL.on=false;CL.items.forEach(it=>NS.poof(it.x,it.y,H*.2*it.sc*2));NS.onBoom('poof');return;}
+  if(!CL.on)return;CL.t+=dt;if(CL.t>6){CL.on=false;CL.items.forEach(it=>NS.poof(it.x,it.y,H*.2*it.sc));NS.onBoom('poof');return;}
   for(const it of CL.items){const age=CL.t-.3;if(age<0)continue;const k=eo(age/.3),fade=CL.t>5.6?1-(CL.t-5.6)/.4:1,sc=it.sc,bob=Math.sin(CL.t*2.2+it.ph)*4;
     c.save();c.globalAlpha=fade*k;c.translate(it.x,it.y+bob);
     if(camOn&&vid.readyState>=2){const m=camRect(),w=m.dw*sc,h=m.dh*sc;c.save();c.beginPath();const r=Math.min(w,h)*.2;c.rect(-w/2,-h*.55,w,h);c.clip();c.scale(it.flip?1:-1,1);c.drawImage(vid,-w/2,-h*.55,w,h);c.restore();c.fillStyle='rgba(40,70,120,.28)';c.fillRect(-w/2,-h*.55,w,h);}
@@ -162,7 +162,8 @@ function frame(now){
   // draw
   c.setTransform(DPR,0,0,DPR,0,0);c.globalCompositeOperation='source-over';c.globalAlpha=1;
   const sh=NS.shake;if(sh>0)c.translate(rnd(-sh,sh),rnd(-sh,sh));
-  background(T);drawClones(dt);
+  background(T);if(act){c.fillStyle='rgba(3,5,14,'+(.32*eo(act.ch))+')';c.fillRect(0,0,W,H);if(act.wind>.5)NS.shake=Math.max(NS.shake,2.5);}
+  drawClones(dt);
   if(act){const e=eo(act.ch),R=act.R*(.4+.6*e);
     if(act.type==='rasengan'&&act.wind>0)NS.shuriken(c,act.x,act.y,R*(1+.45*act.wind),T,e);
     else if(act.type==='rasengan')NS.rasengan(c,act.x,act.y,R,T,e);
