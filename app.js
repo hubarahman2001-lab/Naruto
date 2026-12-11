@@ -16,7 +16,7 @@ const IC={
 };
 const ICON=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 const J={
- rasengan:{n:'Rasengan',h:'Hold both palms facing each other. The sphere spins up in the gap between your hands. Hold it for a few seconds and wind blades grow. Close your fists to strike or throw.',g:'Two palms, close together',t:'Spiral sphere'},
+ rasengan:{n:'Rasengan',h:'Hold both palms facing each other. The sphere spins up in the gap between your hands. Bring it slowly closer to your face and wind blades grow. Close your fists to strike, or push it at the camera to explode it.',g:'Two palms, close together',t:'Spiral sphere'},
  chidori:{n:'Chidori',h:'Open one hand and grip its wrist with your other fist (or raise two fingers). Close your fist to release the lightning.',g:'Two fingers up',t:'Lightning'},
  shuriken:{n:'Rasenshuriken',h:'Hold the Rasengan between your hands until blades grow around it, then close both fists to throw.',g:'Open both palms',t:'Wind blades'},
  clone:{n:'Shadow Clones',h:'Two fingers up on both hands, fingertips touching.',g:'Cross your fingers',t:'Clones'},
@@ -169,10 +169,10 @@ function frame2(now){
     wantT=(w&&w.type===wantType)?wantT+dt:0;wantType=w?w.type:null;}
   cloneCool-=dt;cool-=dt;
   if(act&&act.src==='hand'&&handsNow.length){const sz=handsNow.reduce((q,h)=>q+h.s,0)/handsNow.length;
-    if(!act.base)act.base=sz;else if(act.ch>.35&&sz>act.base*1.22&&act.t>.5)end(true,true);else act.base=lerp(act.base,sz,1-Math.exp(-dt*2.2));}
+    if(!act.base){act.base=sz;act.s0=sz;}else if(act.ch>.35&&sz>act.base*1.34&&act.t>.5)end(true,true);else{if(act.type==='rasengan'&&act.two&&act.ch>.8&&sz>act.s0*1.22)act.windGo=true;act.base=lerp(act.base,sz,1-Math.exp(-dt*2.2));}}
   if(act&&act.src==='mouse'){act.x=lerp(act.x,ptr.x,1-Math.exp(-dt*20));act.y=lerp(act.y,ptr.y,1-Math.exp(-dt*20));}
   if(act&&act.src==='demo'){demo.t+=dt;if(demo.t>2.1)end(true);}
-  if(act){act.t+=dt;act.ch=Math.min(1,act.ch+dt/1.1);if(act.type==='rasengan'&&act.two&&act.t>2.4){if(act.wind===0)caption('shuriken','Wind chakra added. Close both fists to throw it.');act.wind=Math.min(1,act.wind+dt*1.4);}}
+  if(act){act.t+=dt;act.ch=Math.min(1,act.ch+dt/1.1);if(act.type==='rasengan'&&act.two&&((act.src!=='hand'&&act.t>2.4)||act.windGo)){if(act.wind===0)caption('shuriken','Wind chakra added. Close both fists to throw it.');act.wind=Math.min(1,act.wind+dt*1.4);}}
   if(capT>0){capT-=dt;if(capT<=0)CAP.style.opacity=0;}
   // draw
   c.setTransform(DPR,0,0,DPR,0,0);c.globalCompositeOperation='source-over';c.globalAlpha=1;
@@ -202,5 +202,5 @@ function frame2(now){
 requestAnimationFrame(frame);
 CAP.style.opacity=0;
 // hooks used by the tests
-window.__naruto={pick,setHands:h=>{injected=h;},state:()=>({act:act&&{type:act.type,ch:act.ch,src:act.src},clone:CL.on,fx:NS.fxCount()})};
+window.__naruto={pick,setHands:h=>{injected=h;},state:()=>({act:act&&{type:act.type,ch:act.ch,src:act.src,wind:act.wind},clone:CL.on,fx:NS.fxCount()})};
 })();

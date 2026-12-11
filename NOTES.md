@@ -10,3 +10,5 @@
 - Rasengan now forms only between two open palms, and Fireball only between two fists. The orb sits in the gap, sizes to it, and energy lines connect it to each hand. Test with the camera: hold two palms apart.
 
 - Pushing your hands toward the camera (they suddenly look bigger) sets off the jutsu as a bigger explosion with a flash and shake. Test: charge Rasengan or Fireball, then thrust both hands at the camera.
+
+- Wind blades (Rasenshuriken) now grow when you slowly bring a charged Rasengan closer to your face, not on a timer. A fast thrust at the camera still explodes it.
