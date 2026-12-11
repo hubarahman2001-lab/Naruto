@@ -23,3 +23,9 @@ Nothing is recorded or uploaded. The camera stays in your browser. Hand tracking
 
 ## Design resources used
 Checked on 10 Dec 2026 against the free design skills saved in the tool book, read in full: Emil Kowalski's animation review rules (strong ease-out curves, no animation from scale 0, no ease-in on UI, press scale 0.97, reduced motion respected) and Charles' design-principles floors (44px touch targets, 12px minimum text, 16px inputs, hover effects only on real pointers, visible focus, pinch-zoom never locked). Plus the house rules in RULEBOOK.md: drawn SVG icons instead of emoji, self-hosted fonts, its own look.
+
+## Game feel
+- **Glow:** the bright parts of the picture are blurred and added back, so every jutsu bleeds light.
+- **Charge-up:** a ring closes in around the sphere with chakra flowing in; when it is full the ring bursts with a flash, a shake and a rising chime.
+- **Hit stop and slow motion:** when you release, the screen holds for a split second, then plays in slow motion before speeding back up. Switched off for people with reduced motion on.
+Design resources used: the game-feel notes (hit-stop, slow-mo, charge-up) from threejs-game-skills, read for this pass. Everything is drawn in code.

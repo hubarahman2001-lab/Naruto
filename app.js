@@ -95,7 +95,7 @@ function begin(w,src){
   end(false);audio();act={type:w.type,x:w.x,y:w.y,R:w.R,ch:0,t:0,lost:0,src,two:!!w.two,wind:0};stopHum=hum(w.type);setBtn(w.type);caption(w.type);}
 function end(release){
   if(!act)return;const a=act;act=null;if(stopHum){stopHum();stopHum=null;}setBtn(null);
-  if(!release||a.ch<.55)return;cool=.9;
+  if(!release||a.ch<.55)return;cool=.9;if(!NS.calm){HIT.stop=a.type==='fire'?.05:.09;HIT.slow=HIT.slowD=.55;}
   const R=a.R*(.4+.6*a.ch),tx=W/2+(W/2-a.x)*.1,ty=H*.42;
   if(a.type==='rasengan'&&a.wind>.6)NS.throwShuriken(a.x,a.y,R,tx,ty);
   else if(a.type==='rasengan')NS.slam(a.x,a.y,R);
@@ -141,9 +141,21 @@ function background(t){
     c.globalCompositeOperation='lighter';stars.forEach(s=>{c.globalAlpha=.3+.3*Math.sin(t*s.s+s.p);c.fillStyle='#dfe6ff';c.fillRect(s.x*W,s.y*H*.75,s.r,s.r);});c.globalAlpha=1;c.globalCompositeOperation='source-over';
     c.fillStyle='rgba(214,64,44,.9)';c.beginPath();c.arc(W*.78,H*.2,Math.min(W,H)*.09,0,TAU);c.fill();c.fillStyle='rgba(6,7,12,.35)';c.fillRect(0,H*.78,W,H*.22);}
   const v=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(6,7,12,0)');v.addColorStop(1,'rgba(6,7,12,.7)');c.fillStyle=v;c.fillRect(0,0,W,H);}
+// glow: the bright parts of the picture are blurred and added back on top, so every jutsu bleeds light like the real thing
+const bA=document.createElement('canvas'),bAx=bA.getContext('2d'),bB=document.createElement('canvas'),bBx=bB.getContext('2d');
+bAx.filter='blur(2px)';const FILT=bAx.filter==='blur(2px)';
+function bloom(boost){const w=Math.max(8,cv.width>>2),h=Math.max(8,cv.height>>2);if(bA.width!==w){bA.width=w;bA.height=h;bB.width=w>>2;bB.height=h>>2;}
+  bAx.globalCompositeOperation='copy';bAx.filter=FILT?'brightness(.62) contrast(2.6) blur(2px)':'none';bAx.drawImage(cv,0,0,w,h);
+  bBx.globalCompositeOperation='copy';bBx.filter=FILT?'blur(3px)':'none';bBx.drawImage(bA,0,0,bB.width,bB.height);
+  c.save();c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='lighter';c.globalAlpha=(FILT?.55:.22)*boost;c.drawImage(bA,0,0,cv.width,cv.height);c.globalAlpha=(FILT?.8:.3)*boost;c.drawImage(bB,0,0,cv.width,cv.height);c.restore();}
+// feel: on release the whole screen holds for a beat, then plays in slow motion before speeding back up
+const HIT={stop:0,slow:0,slowD:.5};
+let readyDone=false;
 let last=performance.now(),T=0,handsNow=[];
 function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+  let dt=Math.min(.05,(now-last)/1000);last=now;const dtReal=dt;
+  if(HIT.stop>0){HIT.stop-=dtReal;dt=0;}else if(HIT.slow>0){HIT.slow-=dtReal;dt*=lerp(.22,1,eo(1-HIT.slow/HIT.slowD));}
+  T+=dt;
   handsNow=(model||injected)?readHands():[];
   // decide what the hands are asking for
   if(!(act&&(act.src==='mouse'||act.src==='demo'))){
@@ -170,7 +182,13 @@ function frame(now){
     else if(act.type==='chidori')NS.chidori(c,act.x,act.y,R,T,e,dt);
     else if(act.type==='shuriken')NS.shuriken(c,act.x,act.y,R,T,e);
     else if(act.type==='fire')NS.fire(c,act.x,act.y,R,T,e);}
+  if(act){const e=eo(act.ch),R=act.R*(.4+.6*e),hue=act.type==='fire'?'255,150,60':act.type==='chidori'?'160,210,255':'170,225,255';
+    if(act.ch<1){c.globalCompositeOperation='lighter';c.lineCap='round';const rr=R*(3.4-2*act.ch);c.globalAlpha=.25+.5*act.ch;c.strokeStyle='rgba('+hue+',1)';c.lineWidth=Math.max(2,R*.05);c.beginPath();c.arc(act.x,act.y,rr,-1.57,-1.57+TAU*act.ch);c.stroke();c.globalAlpha=.18;c.lineWidth=1.5;c.beginPath();c.arc(act.x,act.y,rr,0,TAU);c.stroke();
+      if(dt>0&&Math.random()<.9){const a=rnd(0,TAU),d=R*rnd(2.4,3.8);NS.p(act.x+Math.cos(a)*d,act.y+Math.sin(a)*d,{vx:-Math.cos(a)*d*2.6,vy:-Math.sin(a)*d*2.6,h:act.type==='fire'?25:200,l:82,size:R*.08,life:.38});}}
+    if(act.ch>=1&&!act.rdy){act.rdy=true;NS.flash=Math.max(NS.flash,.25);NS.flashH=act.type==='fire'?25:200;if(!NS.calm)NS.shake=Math.max(NS.shake,5);tone('sine',620,1240,.22,.05);NS.add(.5,(g,d2,t)=>{const u=eo(t/.5);g.globalCompositeOperation='lighter';g.globalAlpha=(1-u)*.8;g.strokeStyle='rgba('+hue+',1)';g.lineWidth=Math.max(2,R*.12*(1-u));g.beginPath();g.arc(act.x,act.y,R*(1+u*3.2),0,TAU);g.stroke();g.globalAlpha=1;});}
+    c.globalAlpha=1;}
   NS.stepFX(c,dt,W,H);NS.stepP(c,dt);
+  if(FILT||act||NS.fxCount())bloom(act||NS.fxCount()?1:.5);
   c.globalCompositeOperation='source-over';c.globalAlpha=1;
   requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
