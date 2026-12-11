@@ -29,3 +29,6 @@ Checked on 10 Dec 2026 against the free design skills saved in the tool book, re
 - **Charge-up:** a ring closes in around the sphere with chakra flowing in; when it is full the ring bursts with a flash, a shake and a rising chime.
 - **Hit stop and slow motion:** when you release, the screen holds for a split second, then plays in slow motion before speeding back up. Switched off for people with reduced motion on.
 Design resources used: the game-feel notes (hit-stop, slow-mo, charge-up) from threejs-game-skills, read for this pass. Everything is drawn in code.
+
+## Extras
+Seal combo: make a fist, then an open palm, then two fingers up. Camera button saves a picture of your jutsu.

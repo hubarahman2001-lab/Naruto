@@ -12,3 +12,5 @@
 - Pushing your hands toward the camera (they suddenly look bigger) sets off the jutsu as a bigger explosion with a flash and shake. Test: charge Rasengan or Fireball, then thrust both hands at the camera.
 
 - Wind blades (Rasenshuriken) now grow when you slowly bring a charged Rasengan closer to your face, not on a timer. A fast thrust at the camera still explodes it.
+
+- Added: soft glow around your real hands, seal combo (fist, open palm, two fingers within a few seconds sets off a big vortex), drifting clouds and leaves when there is no camera, lingering trails on thrown jutsu, phone vibration on charge and release, and a camera button that saves a picture (my-jutsu.png).

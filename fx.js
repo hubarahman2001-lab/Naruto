@@ -115,7 +115,7 @@ NS.zap=function(x,y,R){NS.impact(x,y,false);NS.flash=.4;NS.flashH=210;NS.shake=7
 NS.throwShuriken=function(x,y,R,tx,ty){
   NS.onBoom&&NS.onBoom('throw');const dur=.75;
   NS.add(dur,(c,dt,t,W,H)=>{const u=eo(t/dur)*.9+.1*(t/dur),px=lerp(x,tx,u),py=lerp(y,ty,u),r=R*(1+u*1.1);for(let g=4;g>=1;g--){const uu=Math.max(0,u-g*.05);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.1;c.translate(lerp(x,tx,uu),lerp(y,ty,uu));blades(c,r*.95,t*18-g*.4,1);c.restore();}
-    c.globalCompositeOperation='lighter';speedLines(c,tx,ty,W,H,'rgba(190,230,255,.22)',14);NS.shuriken(c,px,py,r,t,1,t*18);},
+    c.globalCompositeOperation='lighter';speedLines(c,tx,ty,W,H,'rgba(190,230,255,.22)',14);NS.p(px,py,{vx:rnd(-40,40),vy:rnd(-40,40),h:200,l:85,size:r*.12,life:.9,drag:.92});NS.shuriken(c,px,py,r,t,1,t*18);},
   );
   FX[FX.length-1].end=()=>{NS.vortex(tx,ty,R*3.2);};};
 NS.vortex=function(x,y,R){NS.impact(x,y,true);NS.flash=.9;NS.flashH=195;NS.shake=22;NS.onBoom&&NS.onBoom('boom');
@@ -126,7 +126,7 @@ NS.vortex=function(x,y,R){NS.impact(x,y,true);NS.flash=.9;NS.flashH=195;NS.shake
     c.globalAlpha=1;});};
 // a ball of fire sent flying, then bursting
 NS.throwFire=function(x,y,R,tx,ty){NS.onBoom&&NS.onBoom('fireThrow');const dur=.9;
-  NS.add(dur,(c,dt,t)=>{const u=eo(t/dur),px=lerp(x,tx,u),py=lerp(y,ty,u),r=R*(1+u*2.2);NS.fire(c,px,py,r,t,1);for(let i=0;i<6;i++)NS.p(px+rnd(-r,r)*.5,py+rnd(-r,r)*.5,{vx:rnd(-60,60),vy:rnd(-60,60),h:rnd(6,40),size:r*rnd(.15,.3),life:.7,gy:-30});});
+  NS.add(dur,(c,dt,t)=>{const u=eo(t/dur),px=lerp(x,tx,u),py=lerp(y,ty,u),r=R*(1+u*2.2);NS.fire(c,px,py,r,t,1);for(let i=0;i<10;i++)NS.p(px+rnd(-r,r)*.5,py+rnd(-r,r)*.5,{vx:rnd(-60,60),vy:rnd(-60,60),h:rnd(6,40),size:r*rnd(.15,.3),life:.7,gy:-30});});
   FX[FX.length-1].end=()=>{NS.impact(tx,ty,true);NS.flash=.7;NS.flashH=30;NS.shake=14;NS.onBoom&&NS.onBoom('fireBoom');const r=R*3.4;for(let i=0;i<220;i++){const a=rnd(0,TAU),v=rnd(40,520);NS.p(tx,ty,{vx:Math.cos(a)*v,vy:Math.sin(a)*v*.8-60,h:rnd(4,52),l:rnd(52,70),size:rnd(10,34),life:rnd(.6,1.5),drag:.95,gy:-90});}
     NS.add(1,(c,dt,t)=>{c.globalCompositeOperation='lighter';c.globalAlpha=(1-t)*.8;c.drawImage(spr(22,100,52),tx-r*(1+t),ty-r*(1+t),r*2*(1+t),r*2*(1+t));c.globalAlpha=1;});};};
 })();

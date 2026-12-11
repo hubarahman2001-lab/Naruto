@@ -49,3 +49,5 @@ p.fine{font-size:12px}
 
 /* no visible scroll bars (scrolling still works) */
 *{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+
+#shot{top:calc(max(14px,env(safe-area-inset-top)) + 104px)}
