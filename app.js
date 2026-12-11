@@ -16,11 +16,11 @@ const IC={
 };
 const ICON=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
 const J={
- rasengan:{n:'Rasengan',h:'Hold both palms facing each other, close together. The sphere spins up between them. Hold it for a few seconds and wind blades grow. Close your fists to strike or throw.',g:'Two palms, close together',t:'Spiral sphere'},
+ rasengan:{n:'Rasengan',h:'Hold both palms facing each other. The sphere spins up in the gap between your hands. Hold it for a few seconds and wind blades grow. Close your fists to strike or throw.',g:'Two palms, close together',t:'Spiral sphere'},
  chidori:{n:'Chidori',h:'Open one hand and grip its wrist with your other fist (or raise two fingers). Close your fist to release the lightning.',g:'Two fingers up',t:'Lightning'},
  shuriken:{n:'Rasenshuriken',h:'Hold the Rasengan between your hands until blades grow around it, then close both fists to throw.',g:'Open both palms',t:'Wind blades'},
  clone:{n:'Shadow Clones',h:'Two fingers up on both hands, fingertips touching.',g:'Cross your fingers',t:'Clones'},
- fire:{n:'Fireball',h:'Bring both fists together. Open your hands to breathe it out.',g:'Two fists together',t:'Fireball'}
+ fire:{n:'Fireball',h:'Hold two fists side by side. The fire gathers between them. Open your hands to breathe it out.',g:'Two fists together',t:'Fireball'}
 };
 const ORDER=['rasengan','chidori','shuriken','clone','fire'];
 $('#dock').innerHTML=ORDER.map(k=>`<button class="tal" data-k="${k}" aria-label="${J[k].n}">${ICON(k)}<span>${J[k].t}</span></button>`).join('');
@@ -81,18 +81,17 @@ function readHands(){
 function want(hands){
   if(hands.length>=2){const a=hands[0],b=hands[1],sz=(a.s+b.s)/2,mid={x:(a.c.x+b.c.x)/2,y:(a.c.y+b.c.y)/2};
     if(a.g==='two'&&b.g==='two'&&d2(a.tip,b.tip)<sz*1.1)return{type:'clone'};
-    if(a.g==='palm'&&b.g==='palm'&&d2(a.c,b.c)<sz*3.4)return{type:'rasengan',two:true,x:mid.x,y:mid.y,R:clamp(sz*.45+d2(a.c,b.c)*.18,26,H*.28)};
+    if(a.g==='palm'&&b.g==='palm'&&d2(a.c,b.c)<sz*6)return{type:'rasengan',two:true,x:mid.x,y:mid.y,R:clamp(d2(a.c,b.c)*.27,26,H*.24),ha:a.c,hb:b.c};
     const pf=a.g==='palm'&&b.g==='fist'?[a,b]:b.g==='palm'&&a.g==='fist'?[b,a]:null;
     if(pf&&d2(pf[0].c,pf[1].c)<sz*2.4)return{type:'chidori',x:pf[0].c.x,y:pf[0].c.y,R:clamp(pf[0].s*.55,22,H*.22)};
-    if(a.g==='fist'&&b.g==='fist'&&d2(a.c,b.c)<sz*2.6)return{type:'fire',x:mid.x,y:mid.y,R:clamp(sz*.55,26,H*.25)};}
-  for(const h of hands)if(h.g==='palm')return{type:'rasengan',x:h.c.x,y:h.c.y,R:clamp(h.s*.62,24,H*.25)};
+    if(a.g==='fist'&&b.g==='fist'&&d2(a.c,b.c)<sz*5)return{type:'fire',x:mid.x,y:mid.y,R:clamp(d2(a.c,b.c)*.4,26,H*.25),ha:a.c,hb:b.c};}
   for(const h of hands)if(h.g==='two')return{type:'chidori',x:h.c.x,y:h.c.y,R:clamp(h.s*.55,22,H*.22)};
   return null;}
 let cool=0,act=null,wantT=0,wantType=null,cloneCool=0,stopHum=null,capT=0;
 const CAPN=$('#capN'),CAPH=$('#capH'),CAP=$('#cap');
 function caption(k,sub){CAPN.textContent=J[k].n;CAPH.textContent=sub||J[k].h;CAP.style.opacity=1;capT=3.2;}
 function begin(w,src){
-  end(false);audio();act={type:w.type,x:w.x,y:w.y,R:w.R,ch:0,t:0,lost:0,src,two:!!w.two,wind:0};stopHum=hum(w.type);setBtn(w.type);caption(w.type);}
+  end(false);audio();act={type:w.type,x:w.x,y:w.y,R:w.R,ch:0,t:0,lost:0,src,two:!!w.two,wind:0,ha:w.ha,hb:w.hb};stopHum=hum(w.type);setBtn(w.type);caption(w.type);}
 function end(release){
   if(!act)return;const a=act;act=null;if(stopHum){stopHum();stopHum=null;}setBtn(null);
   if(!release||a.ch<.55)return;cool=.9;if(!NS.calm){HIT.stop=a.type==='fire'?.05:.09;HIT.slow=HIT.slowD=.55;}
@@ -163,7 +162,7 @@ function frame2(now){
     const w=cool>0?null:want(handsNow);
     if(w&&w.type==='clone'){if(cloneCool<=0&&wantType==='clone'&&wantT>.15){cloneJutsu();cloneCool=5;}}
     if(w&&w.type!=='clone'){
-      if(act&&act.type===w.type){act.lost=0;const k=1-Math.exp(-dt*18);act.x=lerp(act.x,w.x,k);act.y=lerp(act.y,w.y,k);act.R=lerp(act.R,w.R,k);act.two=!!w.two;}
+      if(act&&act.type===w.type){act.lost=0;const k=1-Math.exp(-dt*18);act.x=lerp(act.x,w.x,k);act.y=lerp(act.y,w.y,k);act.R=lerp(act.R,w.R,k);act.two=!!w.two;act.ha=w.ha;act.hb=w.hb;}
       else if(wantType===w.type&&wantT>.14){if(act&&releasing(act.type,handsNow)&&act.ch>.55)end(true);else begin(w,'hand');}}
     else if(act&&act.src==='hand'){act.lost+=dt;if(releasing(act.type,handsNow)&&act.ch>.55)end(true);else if(act.lost>.3)end(false);}
     wantT=(w&&w.type===wantType)?wantT+dt:0;wantType=w?w.type:null;}
@@ -183,6 +182,12 @@ function frame2(now){
     else if(act.type==='chidori')NS.chidori(c,act.x,act.y,R,T,e,dt);
     else if(act.type==='shuriken')NS.shuriken(c,act.x,act.y,R,T,e);
     else if(act.type==='fire')NS.fire(c,act.x,act.y,R,T,e);}
+  if(act&&act.ha&&act.hb&&(act.type==='rasengan'||act.type==='fire')){const e=eo(act.ch),f=act.type==='fire',col=f?'255,170,70':'160,225,255',R=act.R*(.4+.6*e);c.globalCompositeOperation='lighter';c.lineCap='round';
+    for(const hp of[act.ha,act.hb]){const dx=act.x-hp.x,dy=act.y-hp.y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+      for(let k=0;k<3;k++){c.globalAlpha=(k?.28:.7)*e;c.strokeStyle='rgba('+col+',1)';c.lineWidth=k?1.5:Math.max(2,R*.07);c.beginPath();c.moveTo(hp.x,hp.y);
+        for(let i=1;i<=8;i++){const u=i/8,j=(i<8?Math.sin(T*22+i*1.7+k*2+hp.x)*(k?R*.22:R*.1)*Math.sin(u*Math.PI):0);c.lineTo(hp.x+dx*u+nx*j,hp.y+dy*u+ny*j);}c.stroke();}
+      const g=c.createRadialGradient(hp.x,hp.y,0,hp.x,hp.y,R*.8);g.addColorStop(0,'rgba('+col+','+(.55*e)+')');g.addColorStop(1,'rgba('+col+',0)');c.globalAlpha=1;c.fillStyle=g;c.beginPath();c.arc(hp.x,hp.y,R*.8,0,TAU);c.fill();}
+    c.globalAlpha=1;c.globalCompositeOperation='source-over';}
   if(act){const e=eo(act.ch),R=act.R*(.4+.6*e),hue=act.type==='fire'?'255,150,60':act.type==='chidori'?'160,210,255':'170,225,255';
     if(act.ch<1){c.globalCompositeOperation='lighter';c.lineCap='round';const rr=R*(3.4-2*act.ch);c.globalAlpha=.25+.5*act.ch;c.strokeStyle='rgba('+hue+',1)';c.lineWidth=Math.max(2,R*.05);c.beginPath();c.arc(act.x,act.y,rr,-1.57,-1.57+TAU*act.ch);c.stroke();c.globalAlpha=.18;c.lineWidth=1.5;c.beginPath();c.arc(act.x,act.y,rr,0,TAU);c.stroke();
       if(dt>0&&Math.random()<.9){const a=rnd(0,TAU),d=R*rnd(2.4,3.8);NS.p(act.x+Math.cos(a)*d,act.y+Math.sin(a)*d,{vx:-Math.cos(a)*d*2.6,vy:-Math.sin(a)*d*2.6,h:act.type==='fire'?25:200,l:82,size:R*.08,life:.38});}}

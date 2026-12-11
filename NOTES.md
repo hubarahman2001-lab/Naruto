@@ -6,3 +6,5 @@
 - Glow (bloom), charge-up ring with ready burst, hit-stop + slow-mo on release. Test: pick a jutsu, hold; release with mouse.
 
 - Fixed a freeze after releasing a jutsu (the ready-burst read the hand position after release). The animation loop now also survives any single-frame error.
+
+- Rasengan now forms only between two open palms, and Fireball only between two fists. The orb sits in the gap, sizes to it, and energy lines connect it to each hand. Test with the camera: hold two palms apart.
