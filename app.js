@@ -152,7 +152,8 @@ function bloom(boost){const w=Math.max(8,cv.width>>2),h=Math.max(8,cv.height>>2)
 const HIT={stop:0,slow:0,slowD:.5};
 let readyDone=false;
 let last=performance.now(),T=0,handsNow=[];
-function frame(now){
+function frame(now){try{frame2(now);}catch(e){console.error(e);c.globalCompositeOperation='source-over';c.globalAlpha=1;HIT.stop=HIT.slow=0;}requestAnimationFrame(frame);}
+function frame2(now){
   let dt=Math.min(.05,(now-last)/1000);last=now;const dtReal=dt;
   if(HIT.stop>0){HIT.stop-=dtReal;dt=0;}else if(HIT.slow>0){HIT.slow-=dtReal;dt*=lerp(.22,1,eo(1-HIT.slow/HIT.slowD));}
   T+=dt;
@@ -185,12 +186,11 @@ function frame(now){
   if(act){const e=eo(act.ch),R=act.R*(.4+.6*e),hue=act.type==='fire'?'255,150,60':act.type==='chidori'?'160,210,255':'170,225,255';
     if(act.ch<1){c.globalCompositeOperation='lighter';c.lineCap='round';const rr=R*(3.4-2*act.ch);c.globalAlpha=.25+.5*act.ch;c.strokeStyle='rgba('+hue+',1)';c.lineWidth=Math.max(2,R*.05);c.beginPath();c.arc(act.x,act.y,rr,-1.57,-1.57+TAU*act.ch);c.stroke();c.globalAlpha=.18;c.lineWidth=1.5;c.beginPath();c.arc(act.x,act.y,rr,0,TAU);c.stroke();
       if(dt>0&&Math.random()<.9){const a=rnd(0,TAU),d=R*rnd(2.4,3.8);NS.p(act.x+Math.cos(a)*d,act.y+Math.sin(a)*d,{vx:-Math.cos(a)*d*2.6,vy:-Math.sin(a)*d*2.6,h:act.type==='fire'?25:200,l:82,size:R*.08,life:.38});}}
-    if(act.ch>=1&&!act.rdy){act.rdy=true;NS.flash=Math.max(NS.flash,.25);NS.flashH=act.type==='fire'?25:200;if(!NS.calm)NS.shake=Math.max(NS.shake,5);tone('sine',620,1240,.22,.05);NS.add(.5,(g,d2,t)=>{const u=eo(t/.5);g.globalCompositeOperation='lighter';g.globalAlpha=(1-u)*.8;g.strokeStyle='rgba('+hue+',1)';g.lineWidth=Math.max(2,R*.12*(1-u));g.beginPath();g.arc(act.x,act.y,R*(1+u*3.2),0,TAU);g.stroke();g.globalAlpha=1;});}
+    if(act.ch>=1&&!act.rdy){act.rdy=true;NS.flash=Math.max(NS.flash,.25);NS.flashH=act.type==='fire'?25:200;if(!NS.calm)NS.shake=Math.max(NS.shake,5);tone('sine',620,1240,.22,.05);const bx0=act.x,by0=act.y;NS.add(.5,(g,d2,t)=>{const u=eo(t/.5);g.globalCompositeOperation='lighter';g.globalAlpha=(1-u)*.8;g.strokeStyle='rgba('+hue+',1)';g.lineWidth=Math.max(2,R*.12*(1-u));g.beginPath();g.arc(bx0,by0,R*(1+u*3.2),0,TAU);g.stroke();g.globalAlpha=1;});}
     c.globalAlpha=1;}
   NS.stepFX(c,dt,W,H);NS.stepP(c,dt);
   if(FILT||act||NS.fxCount())bloom(act||NS.fxCount()?1:.5);
-  c.globalCompositeOperation='source-over';c.globalAlpha=1;
-  requestAnimationFrame(frame);}
+  c.globalCompositeOperation='source-over';c.globalAlpha=1;}
 requestAnimationFrame(frame);
 CAP.style.opacity=0;
 // hooks used by the tests

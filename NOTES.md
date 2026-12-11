@@ -4,3 +4,5 @@
 - Hand signs were tested with pretend hands only. Not tested with a real camera yet. Rasengan forms between two palms; holding it adds wind blades (Rasenshuriken).
 
 - Glow (bloom), charge-up ring with ready burst, hit-stop + slow-mo on release. Test: pick a jutsu, hold; release with mouse.
+
+- Fixed a freeze after releasing a jutsu (the ready-burst read the hand position after release). The animation loop now also survives any single-frame error.
