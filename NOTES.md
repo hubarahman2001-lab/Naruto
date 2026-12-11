@@ -8,3 +8,5 @@
 - Fixed a freeze after releasing a jutsu (the ready-burst read the hand position after release). The animation loop now also survives any single-frame error.
 
 - Rasengan now forms only between two open palms, and Fireball only between two fists. The orb sits in the gap, sizes to it, and energy lines connect it to each hand. Test with the camera: hold two palms apart.
+
+- Pushing your hands toward the camera (they suddenly look bigger) sets off the jutsu as a bigger explosion with a flash and shake. Test: charge Rasengan or Fireball, then thrust both hands at the camera.

@@ -92,15 +92,16 @@ const CAPN=$('#capN'),CAPH=$('#capH'),CAP=$('#cap');
 function caption(k,sub){CAPN.textContent=J[k].n;CAPH.textContent=sub||J[k].h;CAP.style.opacity=1;capT=3.2;}
 function begin(w,src){
   end(false);audio();act={type:w.type,x:w.x,y:w.y,R:w.R,ch:0,t:0,lost:0,src,two:!!w.two,wind:0,ha:w.ha,hb:w.hb};stopHum=hum(w.type);setBtn(w.type);caption(w.type);}
-function end(release){
+function end(release,push){
   if(!act)return;const a=act;act=null;if(stopHum){stopHum();stopHum=null;}setBtn(null);
-  if(!release||a.ch<.55)return;cool=.9;if(!NS.calm){HIT.stop=a.type==='fire'?.05:.09;HIT.slow=HIT.slowD=.55;}
-  const R=a.R*(.4+.6*a.ch),tx=W/2+(W/2-a.x)*.1,ty=H*.42;
+  if(!release||(a.ch<.55&&!push))return;cool=.9;if(!NS.calm){HIT.stop=a.type==='fire'?.05:.09;HIT.slow=HIT.slowD=.55;}
+  const R=a.R*(.4+.6*a.ch)*(push?1.6:1),tx=W/2+(W/2-a.x)*.1,ty=H*.42;
   if(a.type==='rasengan'&&a.wind>.6)NS.throwShuriken(a.x,a.y,R,tx,ty);
   else if(a.type==='rasengan')NS.slam(a.x,a.y,R);
   else if(a.type==='chidori')NS.zap(a.x,a.y,R);
   else if(a.type==='shuriken')NS.throwShuriken(a.x,a.y,R,tx,ty);
-  else if(a.type==='fire')NS.throwFire(a.x,a.y,R,tx,ty);}
+  else if(a.type==='fire')NS.throwFire(a.x,a.y,R,tx,ty);
+  if(push){NS.flash=Math.max(NS.flash,.7);NS.flashH=a.type==='fire'?25:200;if(!NS.calm)NS.shake=Math.max(NS.shake,16);NS.onBoom&&NS.onBoom(a.type==='fire'?'fireBoom':'boom');}}
 function setBtn(k){document.querySelectorAll('.tal').forEach(b=>b.classList.toggle('on',b.dataset.k===k));}
 function releasing(type,hands){ // did the hands just make the closing (or opening) gesture?
   if(type==='fire')return hands.some(h=>h.g==='palm'||h.g==='two');
@@ -167,6 +168,8 @@ function frame2(now){
     else if(act&&act.src==='hand'){act.lost+=dt;if(releasing(act.type,handsNow)&&act.ch>.55)end(true);else if(act.lost>.3)end(false);}
     wantT=(w&&w.type===wantType)?wantT+dt:0;wantType=w?w.type:null;}
   cloneCool-=dt;cool-=dt;
+  if(act&&act.src==='hand'&&handsNow.length){const sz=handsNow.reduce((q,h)=>q+h.s,0)/handsNow.length;
+    if(!act.base)act.base=sz;else if(act.ch>.35&&sz>act.base*1.22&&act.t>.5)end(true,true);else act.base=lerp(act.base,sz,1-Math.exp(-dt*2.2));}
   if(act&&act.src==='mouse'){act.x=lerp(act.x,ptr.x,1-Math.exp(-dt*20));act.y=lerp(act.y,ptr.y,1-Math.exp(-dt*20));}
   if(act&&act.src==='demo'){demo.t+=dt;if(demo.t>2.1)end(true);}
   if(act){act.t+=dt;act.ch=Math.min(1,act.ch+dt/1.1);if(act.type==='rasengan'&&act.two&&act.t>2.4){if(act.wind===0)caption('shuriken','Wind chakra added. Close both fists to throw it.');act.wind=Math.min(1,act.wind+dt*1.4);}}
